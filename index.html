@@ -102,6 +102,20 @@ h2 .g{color:var(--green2)}
 .item .n{font-family:'Anton';font-size:34px;color:var(--green);opacity:.9}
 .item h3{font-size:19px;margin:10px 0 8px}
 .item p{color:var(--mut);line-height:1.6;font-weight:600;font-size:15px}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px;text-align:left}
+@media(max-width:640px){.models{grid-template-columns:1fr}}
+.model{display:block;text-decoration:none;color:var(--txt);background:linear-gradient(160deg,#0d1a10,#070d08);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 0 50px rgba(34,197,94,.10);transition:transform .25s,box-shadow .25s}
+.model:hover{transform:translateY(-4px);box-shadow:0 18px 54px rgba(34,197,94,.28)}
+.model .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.model .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.model .thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(3,10,5,.82))}
+.model .seal{position:absolute;top:14px;left:14px;z-index:2;font-family:'Barlow Condensed';font-style:italic;font-weight:800;letter-spacing:.18em;font-size:12px;color:#02120a;background:linear-gradient(180deg,#4ade80,#22c55e);padding:6px 12px;border-radius:999px}
+.model .body{padding:22px 24px 24px}
+.model .fmt{font-family:'Barlow Condensed';font-style:italic;font-weight:800;letter-spacing:.22em;font-size:13px;color:var(--green2);margin-bottom:8px}
+.model h3{font-family:'Anton';font-size:26px;line-height:1.05;text-transform:uppercase;margin-bottom:10px}
+.model p{color:var(--mut);font-weight:600;line-height:1.55;font-size:15px}
+.model .dom{margin-top:16px;font-weight:800;color:#dcebde;font-size:14.5px;word-break:break-all}
+.model .go{margin-top:8px;font-family:'Barlow Condensed';font-style:italic;font-weight:800;letter-spacing:.14em;font-size:18px;color:var(--green2)}
 .offer{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(34,197,94,.22),transparent 65%),var(--panel);border:1px solid var(--line);border-radius:28px;padding:52px 24px;margin-top:20px}
 .price{font-family:'Anton';font-size:clamp(76px,20vw,140px);line-height:1;color:#fff;text-shadow:0 0 70px rgba(34,197,94,.45)}
 .price small{font-size:.32em;color:var(--green2)}
@@ -312,6 +326,30 @@ body.intro-play .hero-badge .no{animation:heroNoPop .45s cubic-bezier(.16,1.6,.3
   <div class="copy"><div class="kicker">PROVA REAL · RESERVA DO GOLFE</div>
    <div class="title">Entre<br>na <span class="g">cena</span></div></div>
   <div class="scrollhint">CONTINUE ROLANDO<i></i></div>
+ </div>
+</section>
+
+<section class="wrap reveal">
+ <div class="kick">PROVA REAL · NO AR</div>
+ <h2>Veja os modelos<br><span class="g">funcionando</span></h2>
+ <p class="lead">Não é só nesta página: os formatos que você aprende já estão publicados. Abra, role e veja com os próprios olhos.</p>
+ <div class="models">
+  <a class="model" href="https://imoveis.perfilirresistivel.site/" target="_blank" rel="noopener">
+   <div class="thumb"><span class="seal">MODELO NO AR</span><img src="assets/imovel/040.webp" alt="Tour imobiliário cinematográfico Reserva do Golfe" loading="lazy"></div>
+   <div class="body"><div class="fmt">FORMATO 03 · TOUR CINEMATOGRÁFICO</div>
+   <h3>Tour imobiliário</h3>
+   <p>Da vista aérea à piscina, ambiente por ambiente, sem corte — a rolagem conduz a visita.</p>
+   <div class="dom">imoveis.perfilirresistivel.site</div>
+   <div class="go">VER SITE →</div></div>
+  </a>
+  <a class="model" href="https://club.perfilirresistivel.site/" target="_blank" rel="noopener">
+   <div class="thumb"><span class="seal">MODELO NO AR</span><img src="assets/matcha-classic.webp" alt="Vitrine interativa de bebidas The Pour Club" loading="lazy"></div>
+   <div class="body"><div class="fmt">FORMATO 02 · VITRINE INTERATIVA</div>
+   <h3>The Pour Club</h3>
+   <p>Produto em cena: troque o sabor e a vitrine inteira muda de cor, luz e movimento.</p>
+   <div class="dom">club.perfilirresistivel.site</div>
+   <div class="go">VER SITE →</div></div>
+  </a>
  </div>
 </section>
 
