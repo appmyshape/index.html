@@ -77,6 +77,8 @@ header .tag{font-family:'Barlow Condensed';font-weight:700;letter-spacing:.18em;
 @media(max-width:640px){.learn{left:14px;right:14px;max-width:none;bottom:31svh}.hud .side{display:none}.copy{bottom:calc(82px + env(safe-area-inset-bottom,0px));padding:0 16px}.scrollhint{bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:12px;padding:10px 16px 10px 19px}header{padding:12px 14px}header .brand{font-size:13px;white-space:nowrap}header .tag{font-size:9.5px;letter-spacing:.1em;max-width:44vw;text-align:right;line-height:1.35}.hud .proto{top:68px;left:48px;right:104px;font-size:10.5px;letter-spacing:.14em;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.95)}.hud .pct{top:64px;right:48px;font-size:17px}.corner.tl,.corner.tr{top:62px}.sub{font-size:15px}.pills{margin-top:14px}}
 .pourwrap{position:absolute;inset:0}
 .pourwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.pourwrap img.pourbg{display:none}
+@media(min-aspect-ratio:51/50){.pourwrap img{object-fit:contain}.pourwrap img:not(.pourbg){transform:scale(1.02)!important}.pourwrap img.pourbg{display:block;object-fit:cover;filter:blur(44px) brightness(.42) saturate(1.2)}}
 .pourword{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Anton';font-size:clamp(70px,22vw,220px);letter-spacing:.02em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.5);z-index:2;pointer-events:none;text-transform:uppercase}
 .wrap{max-width:880px;margin:0 auto;padding:96px 20px}
 .kick{font-family:'Barlow Condensed';font-weight:800;font-style:italic;letter-spacing:.3em;color:var(--green2);font-size:14px;text-align:center;margin-bottom:14px}
@@ -339,6 +341,7 @@ body.intro-play .hero-badge .no{animation:heroNoPop .45s cubic-bezier(.16,1.6,.3
 "use strict";
 var POUR=[['matcha-classic','MATCHA'],['matcha-strawberry','BERRY'],['matcha-mango','MANGO'],['coffee-caramel','CARAMEL']];
 var pourwrap=document.getElementById('pourwrap'),pourword=document.getElementById('pourword');
+var pourBgs=POUR.map(function(p){var im=new Image();im.className='pourbg';im.alt='';im.setAttribute('aria-hidden','true');im.src=(window.ASSETS&&ASSETS[p[0]])||('assets/'+p[0]+'.webp');pourwrap.appendChild(im);return im;});
 var pourImgs=POUR.map(function(p){var im=new Image();im.alt='Bebida '+p[1]+' da vitrine interativa The Pour Club';im.src=(window.ASSETS&&ASSETS[p[0]])||('assets/'+p[0]+'.webp');pourwrap.appendChild(im);return im;});
 function frameSrc(id,i){if(window.FRAMEDATA&&FRAMEDATA[id])return FRAMEDATA[id][i-1];return 'assets/'+id+'/'+String(i).padStart(3,'0')+'.webp';}
 var scenes=[].slice.call(document.querySelectorAll('.scene')).map(function(sec){
@@ -364,9 +367,36 @@ function draw(s,p){
  var idx=Math.min(s.n-1,Math.floor(p*s.n)),im=s.imgs[idx];
  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
  if(im&&im.complete&&im.naturalWidth){
-  var zoom=1.04+p*0.12,scale=Math.max(W/im.naturalWidth,H/im.naturalHeight)*zoom;
-  var w=im.naturalWidth*scale,h=im.naturalHeight*scale;
-  ctx.drawImage(im,(W-w)/2,(H-h)/2-p*H*0.02,w,h);
+  var iw=im.naturalWidth,ih=im.naturalHeight;
+  if(W>H*1.02){
+   /* Desktop/paisagem: quadro vertical INTEIRO no centro (rosto nunca
+      cortado), laterais preenchidas com a mesma cena desfocada e
+      escurecida. Leve zoom ancorado no topo: corta só a base. */
+   var bs=Math.max(W/iw,H/ih)*1.18,bw=iw*bs,bh=ih*bs;
+   ctx.save();
+   try{ctx.filter='blur('+Math.round(H*0.04)+'px) brightness(.4) saturate(1.15)';}catch(e){}
+   ctx.drawImage(im,(W-bw)/2,(H-bh)/2,bw,bh);
+   ctx.restore();
+   var fh=H*(1.14+p*0.07),fw=iw*(fh/ih),fx=(W-fw)/2,fy=-H*0.005-p*H*0.015;
+   ctx.save();
+   ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=H*0.07;
+   ctx.drawImage(im,fx,fy,fw,fh);
+   ctx.restore();
+   var ew=Math.min(fw*0.18,W*0.055),g;
+   g=ctx.createLinearGradient(fx,0,fx+ew,0);
+   g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.fillStyle=g;ctx.fillRect(fx,0,ew,H);
+   g=ctx.createLinearGradient(fx+fw,0,fx+fw-ew,0);
+   g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.fillStyle=g;ctx.fillRect(fx+fw-ew,0,ew,H);
+   ctx.fillStyle='rgba(74,222,128,.3)';
+   ctx.fillRect(fx,0,Math.max(1.5,H*0.002),H);
+   ctx.fillRect(fx+fw-Math.max(1.5,H*0.002),0,Math.max(1.5,H*0.002),H);
+  }else{
+   var zoom=1.04+p*0.12,scale=Math.max(W/iw,H/ih)*zoom;
+   var w=iw*scale,h=ih*scale;
+   ctx.drawImage(im,(W-w)/2,(H-h)/2-p*H*0.02,w,h);
+  }
  }
 }
 /* ===== Som: trilha em MP3 (trilha-vingadores.mp3) + efeito único na dobra para cada herói ===== */
@@ -557,6 +587,7 @@ function frame(){
     if(i===base)o=1-frac;else if(i===base+1)o=frac;
     im.style.opacity=o;
     im.style.transform='scale('+(1.08+cp*0.1)+')';
+    if(pourBgs[i]){pourBgs[i].style.opacity=o;pourBgs[i].style.transform='scale(1.18)';}
    });
    pourword.textContent=POUR[Math.round(seg)][1];
    pourword.style.opacity=0.55+0.45*Math.sin(cp*Math.PI);
